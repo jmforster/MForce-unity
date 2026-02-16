@@ -1,0 +1,331 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-4352263528276613202
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc2e6cda4fb25e44081dabac582cdd7e, type: 3}
+  m_Name: Saw
+  m_EditorClassIdentifier: 
+  graph: {fileID: 11400000}
+  position: {x: -501, y: -194}
+  ports:
+    keys:
+    - Output
+    - Amplitude
+    - Frequency
+    - Phase
+    - Parameters
+    values:
+    - _fieldName: Output
+      _node: {fileID: -4352263528276613202}
+      _typeQualifiedName: MForce.Unity.Graph.SourceNode, Assembly-CSharp, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      connections:
+      - fieldName: Input_Source
+        node: {fileID: 8289285092439930974}
+        reroutePoints: []
+      _direction: 1
+      _connectionType: 0
+      _typeConstraint: 0
+      _dynamic: 0
+    - _fieldName: Amplitude
+      _node: {fileID: -4352263528276613202}
+      _typeQualifiedName: System.Single, mscorlib, Version=4.0.0.0, Culture=neutral,
+        PublicKeyToken=b77a5c561934e089
+      connections:
+      - fieldName: Output
+        node: {fileID: 1533793024388336856}
+        reroutePoints: []
+      _direction: 0
+      _connectionType: 0
+      _typeConstraint: 0
+      _dynamic: 0
+    - _fieldName: Frequency
+      _node: {fileID: -4352263528276613202}
+      _typeQualifiedName: System.Single, mscorlib, Version=4.0.0.0, Culture=neutral,
+        PublicKeyToken=b77a5c561934e089
+      connections: []
+      _direction: 0
+      _connectionType: 0
+      _typeConstraint: 0
+      _dynamic: 0
+    - _fieldName: Phase
+      _node: {fileID: -4352263528276613202}
+      _typeQualifiedName: System.Single, mscorlib, Version=4.0.0.0, Culture=neutral,
+        PublicKeyToken=b77a5c561934e089
+      connections: []
+      _direction: 0
+      _connectionType: 0
+      _typeConstraint: 0
+      _dynamic: 0
+    - _fieldName: Parameters
+      _node: {fileID: -4352263528276613202}
+      _typeQualifiedName: MForce.Unity.Graph.ParameterNode, Assembly-CSharp, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      connections:
+      - fieldName: Output
+        node: {fileID: 3291044605051064719}
+        reroutePoints: []
+      _direction: 0
+      _connectionType: 0
+      _typeConstraint: 2
+      _dynamic: 0
+  Parameters: {fileID: 0}
+  Amplitude: 1
+  Frequency: 0
+  Phase: 0
+  Normalized: 0
+  Output: {fileID: 0}
+--- !u!114 &-2775157764466879699
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 064e482b08231b240808c1a237faa370, type: 3}
+  m_Name: Parameter
+  m_EditorClassIdentifier: 
+  graph: {fileID: 11400000}
+  position: {x: -280, y: -552}
+  ports:
+    keys:
+    - Output
+    values:
+    - _fieldName: Output
+      _node: {fileID: -2775157764466879699}
+      _typeQualifiedName: MForce.Unity.Graph.ParameterNode, Assembly-CSharp, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      connections: []
+      _direction: 1
+      _connectionType: 0
+      _typeConstraint: 0
+      _dynamic: 0
+  Source_Name: Frequency
+  Target_Name: 
+  Multiplier: 1
+  Inverse: 0
+  Output: {fileID: 0}
+--- !u!114 &-338139510117066767
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a285a4265316fc144b921a4063ba35d0, type: 3}
+  m_Name: Simple Instrument
+  m_EditorClassIdentifier: 
+  graph: {fileID: 11400000}
+  position: {x: 8, y: -235}
+  ports:
+    keys:
+    - Sources
+    - Output
+    - Parameters
+    values:
+    - _fieldName: Sources
+      _node: {fileID: -338139510117066767}
+      _typeQualifiedName: MForce.Unity.Graph.SourceNode, Assembly-CSharp, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      connections:
+      - fieldName: Output
+        node: {fileID: 8289285092439930974}
+        reroutePoints: []
+      _direction: 0
+      _connectionType: 0
+      _typeConstraint: 2
+      _dynamic: 0
+    - _fieldName: Output
+      _node: {fileID: -338139510117066767}
+      _typeQualifiedName: MForce.Unity.Graph.SourceNode, Assembly-CSharp, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      connections: []
+      _direction: 1
+      _connectionType: 0
+      _typeConstraint: 0
+      _dynamic: 0
+    - _fieldName: Parameters
+      _node: {fileID: -338139510117066767}
+      _typeQualifiedName: System.Collections.Generic.List`1[[MForce.Unity.Graph.Parameter,
+        Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]],
+        mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+      connections: []
+      _direction: 0
+      _connectionType: 0
+      _typeConstraint: 0
+      _dynamic: 0
+  Parameters: []
+  High_Boost: 0
+  Sources: {fileID: 0}
+  Volume: 1
+  Output: {fileID: 0}
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 24fcab8d44f96f649a0bf27e318f81a2, type: 3}
+  m_Name: AFTest
+  m_EditorClassIdentifier: 
+  nodes:
+  - {fileID: -4352263528276613202}
+  - {fileID: 3291044605051064719}
+  - {fileID: 1533793024388336856}
+  - {fileID: 8289285092439930974}
+  - {fileID: -338139510117066767}
+  - {fileID: -2775157764466879699}
+--- !u!114 &1533793024388336856
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c80dee735259f884a8517e10b3b246ea, type: 3}
+  m_Name: ADSR
+  m_EditorClassIdentifier: 
+  graph: {fileID: 11400000}
+  position: {x: -744, y: -152}
+  ports:
+    keys:
+    - Output
+    - Parameters
+    values:
+    - _fieldName: Output
+      _node: {fileID: 1533793024388336856}
+      _typeQualifiedName: MForce.Unity.Graph.SourceNode, Assembly-CSharp, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      connections:
+      - fieldName: Amplitude
+        node: {fileID: -4352263528276613202}
+        reroutePoints: []
+      _direction: 1
+      _connectionType: 0
+      _typeConstraint: 0
+      _dynamic: 0
+    - _fieldName: Parameters
+      _node: {fileID: 1533793024388336856}
+      _typeQualifiedName: MForce.Unity.Graph.ParameterNode, Assembly-CSharp, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      connections: []
+      _direction: 0
+      _connectionType: 0
+      _typeConstraint: 2
+      _dynamic: 0
+  Parameters: {fileID: 0}
+  Attack_Pct: 0.1
+  Decay_Pct: 0.1
+  Sustain_Level: 0.6
+  Release_Pct: 0.1
+  Fixed: 0
+  Output: {fileID: 0}
+--- !u!114 &3291044605051064719
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 064e482b08231b240808c1a237faa370, type: 3}
+  m_Name: Parameter
+  m_EditorClassIdentifier: 
+  graph: {fileID: 11400000}
+  position: {x: -744, y: -360}
+  ports:
+    keys:
+    - Output
+    values:
+    - _fieldName: Output
+      _node: {fileID: 3291044605051064719}
+      _typeQualifiedName: MForce.Unity.Graph.ParameterNode, Assembly-CSharp, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      connections:
+      - fieldName: Parameters
+        node: {fileID: -4352263528276613202}
+        reroutePoints: []
+      _direction: 1
+      _connectionType: 0
+      _typeConstraint: 0
+      _dynamic: 0
+  Source_Name: Frequency
+  Target_Name: Frequency
+  Multiplier: 1
+  Inverse: 0
+  Output: {fileID: 0}
+--- !u!114 &8289285092439930974
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b199a8e23d797340a9b34547460c77b, type: 3}
+  m_Name: Attack
+  m_EditorClassIdentifier: 
+  graph: {fileID: 11400000}
+  position: {x: -248, y: -280}
+  ports:
+    keys:
+    - Input_Source
+    - Output
+    - Parameters
+    values:
+    - _fieldName: Input_Source
+      _node: {fileID: 8289285092439930974}
+      _typeQualifiedName: MForce.Unity.Graph.SourceNode, Assembly-CSharp, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      connections:
+      - fieldName: Output
+        node: {fileID: -4352263528276613202}
+        reroutePoints: []
+      _direction: 0
+      _connectionType: 0
+      _typeConstraint: 0
+      _dynamic: 0
+    - _fieldName: Output
+      _node: {fileID: 8289285092439930974}
+      _typeQualifiedName: MForce.Unity.Graph.SourceNode, Assembly-CSharp, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      connections:
+      - fieldName: Sources
+        node: {fileID: -338139510117066767}
+        reroutePoints: []
+      _direction: 1
+      _connectionType: 0
+      _typeConstraint: 0
+      _dynamic: 0
+    - _fieldName: Parameters
+      _node: {fileID: 8289285092439930974}
+      _typeQualifiedName: MForce.Unity.Graph.ParameterNode, Assembly-CSharp, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      connections: []
+      _direction: 0
+      _connectionType: 0
+      _typeConstraint: 2
+      _dynamic: 0
+  Parameters: {fileID: 0}
+  Input_Source: {fileID: 0}
+  Window_Size: 480
+  Factor: 0.05
+  Output: {fileID: 0}
